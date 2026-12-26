@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 /**
  * Thêm / bỏ kênh của kết nối "Kênh TikTok (Accounts API)" — chỉ admin sàn.
- * Thêm kênh: chuyển sang link uỷ quyền của app (kèm state) → TikTok gọi lại /connectors/tiktok-social/callback/ với auth_code.
+ * Thêm kênh: chuyển sang link uỷ quyền của app (kèm state) → TikTok gọi lại /admin/connectors/tiktok-social/callback/ với auth_code.
  */
 class TikTokSocialController extends Controller
 {
