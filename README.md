@@ -39,8 +39,8 @@ php artisan queue:work --tries=1 --timeout=900
 Web server cắt `/v2` khi tìm file tĩnh, và gửi `SCRIPT_NAME=/v2/index.php` cho PHP-FPM.
 
 Chung tên miền với app khác mà chỉ lấy `/admin`: `APP_URL=https://domain`, `ASSET_URL=https://domain/v2` (file tĩnh + file tải lên phục vụ ở `/v2`),
-`SESSION_PATH=/admin`. Web server đưa `/admin`, `/admin/*` vào `public/index.php` của app này. `/webhooks/*` và `/connectors/tiktok-social/callback`
-khi đó thuộc app kia: webhook dùng `/v2/webhooks/…`; callback TikTok chỉ một app nhận được.
+`SESSION_PATH=/admin`. Web server đưa `/admin`, `/admin/*` vào `public/index.php` của app này. `/webhooks/*` khi đó thuộc app kia: webhook dùng `/v2/webhooks/…`.
+Callback TikTok là `/admin/connectors/tiktok-social/callback/` nên app này tự nhận; khai đúng link đó làm redirect URL trên app TikTok.
 
 ## Khai báo dịch vụ
 

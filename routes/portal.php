@@ -71,12 +71,12 @@ Route::prefix('admin/connectors')->name('admin.connectors.')->middleware($admin)
     Route::post('/{connector}/toggle', 'toggle')->name('toggle');
     Route::delete('/{connector}', 'destroy')->name('destroy');
 });
-// Kênh TikTok (Accounts API): thêm / bỏ kênh; callback khai trên app TikTok phải kết thúc "/"
+// Kênh TikTok (Accounts API): thêm / bỏ kênh; callback khai trên app TikTok phải kết thúc "/", nằm trong /admin để nhận được cookie phiên khi SESSION_PATH=/admin
 Route::prefix('admin/connectors/{connector}/tiktok')->name('admin.connectors.tiktok.')->middleware($admin)->controller(TikTokSocialController::class)->group(function () {
     Route::get('/add', 'authorize')->name('add');
     Route::delete('/{openId}', 'remove')->name('remove');
 });
-Route::get('/connectors/tiktok-social/callback', [TikTokSocialController::class, 'callback'])->middleware('auth')->name('connectors.tiktok-social.callback');
+Route::get('/admin/connectors/tiktok-social/callback', [TikTokSocialController::class, 'callback'])->middleware('auth')->name('connectors.tiktok-social.callback');
 
 Route::prefix('admin/kol-import')->name('admin.kol-import')->middleware($admin)->controller(KolImportController::class)->group(function () {
     Route::get('/', 'show');

@@ -63,7 +63,7 @@ final class Audit
             return array_filter(['portal' => self::$source && str_starts_with(self::$source, 'Hàng đợi') ? 'queue' : 'console', 'source' => self::$source ?? 'Hệ thống', 'batch' => self::batch()]);
         }
         $r = request();
-        $portal = $r->is('admin', 'admin/*', 'connectors/tiktok-social/callback') ? 'admin' : 'web';
+        $portal = $r->is('admin', 'admin/*') ? 'admin' : 'web';
 
         return array_filter(['portal' => $portal, 'ip' => $r->ip(), 'ua' => Str::limit((string) $r->userAgent(), 250, ''), 'route' => $r->route()?->getName(),
             'method' => $r->method(), 'url' => Str::limit($r->path(), 200, ''), 'batch' => self::batch(), 'source' => self::$source]);
