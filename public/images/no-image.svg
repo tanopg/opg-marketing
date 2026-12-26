@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d3"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <rect x="40" y="40" width="720" height="920" rx="18" fill="none" stroke="#cdbf9f" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g transform="translate(400 440)" fill="none" stroke="#b39a6b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-70 -40 h140 l-14 150 h-112 z"/>
+    <path d="M-38 -40 v-22 a38 38 0 0 1 76 0 v22"/>
+  </g>
+  <text x="400" y="680" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" letter-spacing="6" fill="#9c8558">ĐANG CẬP NHẬT ẢNH</text>
+</svg>

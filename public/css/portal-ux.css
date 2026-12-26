@@ -1,0 +1,71 @@
+/* Tiện ích trải nghiệm dùng chung cho cổng  — đi cùng public/js/portal-ux.js. File tĩnh, không cần build. */
+
+/* Thanh tiến trình khi chuyển trang / gửi form */
+.ux-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 80; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, var(--mod, #1070B6), #F5B301); box-shadow: 0 0 8px color-mix(in srgb, var(--mod, #1070B6) 60%, transparent);
+    transition: width .35s ease, opacity .25s ease; }
+.ux-bar.on { opacity: 1; }
+
+/* Nút gửi đang chạy (chặn bấm 2 lần) */
+.ux-busy { position: relative; pointer-events: none; opacity: .75; }
+.ux-busy::after { content: ''; width: 12px; height: 12px; margin-left: 6px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent;
+    display: inline-block; vertical-align: -2px; animation: uxSpin .7s linear infinite; }
+@keyframes uxSpin { to { transform: rotate(360deg); } }
+
+/* Tiêu đề bảng dính khi cuộn trang */
+table.ux-stuck > thead > tr > th { position: relative; z-index: 4; will-change: transform; }
+table.ux-stuck.ux-on > thead > tr > th { box-shadow: 0 6px 10px -8px rgba(15, 27, 45, .35); }
+table.ux-stuck.ux-solid > thead > tr > th { background-color: var(--p-surface, #fff); }
+
+/* Nút sao chép mã (mã đơn, SKU, mã vận đơn…) — hiện khi rê chuột vào ô / chip */
+.ux-copy { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 4px; border-radius: 6px; vertical-align: middle;
+    color: var(--color-muted, #5b6270); opacity: 0; transition: opacity .12s, background-color .12s; cursor: pointer; flex: none; }
+.ux-copy svg { width: 13px; height: 13px; }
+td:hover > .ux-copy, td:hover .ux-copy, .p-hero-chip:hover .ux-copy, .ux-copy:focus-visible { opacity: .85; }
+.ux-copy:hover { opacity: 1; background: color-mix(in srgb, var(--mod, #1070B6) 12%, transparent); color: var(--mod, #1070B6); }
+.ux-copy.ok { opacity: 1; color: #16a34a; }
+@media (hover: none) { .ux-copy { opacity: .55; } }
+
+/* Dòng đang chọn bằng phím j / k */
+.p-table tbody tr.ux-kb td, table tbody tr.ux-kb td { background: color-mix(in srgb, var(--mod, #1070B6) 9%, var(--p-surface, #fff)) !important; }
+.p-table tbody tr.ux-kb td:first-child, table tbody tr.ux-kb td:first-child { box-shadow: inset 3px 0 0 var(--mod, #1070B6); }
+
+/* Bảng phím tắt (?) */
+.ux-help { position: fixed; inset: 0; z-index: 75; display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px;
+    background: rgba(24, 24, 27, .4); backdrop-filter: blur(2px); }
+.ux-help-card { width: 100%; max-width: 620px; max-height: 80vh; overflow: auto; background: var(--p-surface, #fff); border-radius: 16px;
+    box-shadow: 0 0 0 1px rgba(15,27,45,.08), 0 16px 32px -8px rgba(15,27,45,.25); }
+.ux-help-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--color-line, #E6E8EC); font-weight: 700; font-size: 15px; }
+.ux-help-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; padding: 12px 18px 18px; font-size: 13.5px; }
+.ux-help-body h4 { grid-column: 1 / -1; margin-top: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--color-muted, #5b6270); }
+.ux-help-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.ux-help-row a { color: inherit; }
+.ux-help-row a:hover { color: var(--mod, #1070B6); }
+.ux-keys { display: inline-flex; gap: 4px; flex: none; }
+.ux-help kbd, .ux-chord kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; font: 600 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-subtle, #3F4652); background: var(--p-surface, #fff); box-shadow: 0 1px 0 1px rgba(15,27,45,.12), 0 0 0 1px rgba(15,27,45,.1); }
+@media (max-width: 600px) { .ux-help-body { grid-template-columns: 1fr; } }
+
+/* Gợi ý đang chờ phím thứ 2 (g …) */
+.ux-chord { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 76; display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+    font-size: 13px; border-radius: 12px; background: var(--p-surface, #fff); box-shadow: 0 0 0 1px rgba(15,27,45,.1), 0 10px 24px -8px rgba(15,27,45,.3); }
+
+/* Dải cuộn ngang mảnh hơn (thanh tab, bước trạng thái, bảng) — trước là thanh cuộn dày trên Windows / Chrome cổ điển */
+.p-main .overflow-x-auto, .p-main nav.overflow-x-auto { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mod, #1070B6) 30%, transparent) transparent; }
+
+/* Điện thoại: ô số liệu 2 cột, gọn hơn — trước mỗi ô chiếm cả hàng, phải cuộn qua 4 ô cao mới tới bảng */
+@media (max-width: 639px) {
+    .grid:has(> .p-stat + .p-stat) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid:has(> .p-stat + .p-stat) > .p-stat { padding: 12px; }
+    .grid:has(> .p-stat + .p-stat) > .p-stat .p-stat-spark { width: 56px; height: 22px; right: 8px; bottom: 8px; opacity: .8; }
+    .grid:has(> .p-stat + .p-stat) > .p-stat [data-countup] { font-size: 20px; line-height: 28px; }
+    .grid:has(> .p-stat + .p-stat) > .p-stat .pr-\[100px\] { padding-right: 60px; }
+    .grid:has(> .p-stat + .p-stat) > .p-stat .p-stat-ic { width: 26px; height: 26px; }
+    /* vùng bấm đủ lớn trên màn cảm ứng */
+    [data-sb-pager] nav a { width: 36px; height: 36px; }
+}
+
+:root[data-theme=dark] table.ux-stuck.ux-on > thead > tr > th { box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .8); }
+:root[data-theme=dark] .ux-help-card, :root[data-theme=dark] .ux-chord { box-shadow: 0 0 0 1px rgba(148,170,210,.16), 0 16px 32px -8px rgba(0,0,0,.6); }
+:root[data-theme=dark] .ux-help kbd, :root[data-theme=dark] .ux-chord kbd { background: #1a2740; color: #c9d4e3; box-shadow: 0 1px 0 1px rgba(0,0,0,.5), 0 0 0 1px rgba(148,170,210,.2); }
+@media (prefers-reduced-motion: reduce) { .ux-bar { transition: none; } .ux-busy::after { animation: none; } }

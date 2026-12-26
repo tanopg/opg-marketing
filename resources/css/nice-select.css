@@ -1,0 +1,56 @@
+/* Khung chọn đẹp (resources/js/nice-select.js, 06/12/2026) — dùng chung web khách + cổng quản trị */
+.ns-hidden { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+.ns-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; cursor: pointer; white-space: nowrap; background-image: none !important; }
+.ns-btn:disabled { cursor: not-allowed; opacity: .6; }
+.ns-btn .ns-label { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.ns-btn .ns-placeholder { opacity: .55; }
+.ns-btn .ns-chev { width: 1rem; height: 1rem; flex: none; opacity: .55; transition: transform .2s ease; }
+.ns-btn.ns-open .ns-chev { transform: rotate(180deg); }
+.ns-btn.ns-open { border-color: currentColor; }
+
+.ns-pop {
+    position: fixed; z-index: 1000; max-width: min(420px, calc(100vw - 16px)); background: #fff; color: #18181b;
+    border: 1px solid rgba(24, 24, 27, .08); border-radius: 12px; padding: 6px;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, .18), 0 2px 6px rgba(15, 23, 42, .06);
+    font-size: 13.5px; line-height: 1.35; animation: ns-in .14s ease-out; transform-origin: top;
+}
+@keyframes ns-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.ns-list { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.ns-search { padding: 2px 2px 6px; border-bottom: 1px solid rgba(24, 24, 27, .07); margin-bottom: 4px; }
+.ns-search input { width: 100%; height: 32px; padding: 0 10px; border: 1px solid rgba(24, 24, 27, .12); border-radius: 8px; font-size: 13px; outline: none; background: #fafafa; }
+.ns-search input:focus { border-color: #18181b; background: #fff; }
+.ns-opt { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.ns-opt svg { width: 15px; height: 15px; flex: none; opacity: 0; }
+.ns-opt span { overflow: hidden; text-overflow: ellipsis; }
+.ns-opt.ns-act { background: #f4f4f5; }
+.ns-opt.ns-sel { font-weight: 600; }
+.ns-opt.ns-sel svg { opacity: 1; }
+.ns-opt.ns-dis { opacity: .4; cursor: not-allowed; }
+.ns-group { padding: 8px 10px 4px; font-size: 11.5px; font-weight: 600; color: #71717a; }
+.ns-empty { padding: 10px; color: #71717a; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .ns-pop { animation: none; } }
+
+/* Ô chọn file dễ thấy (resources/js/nice-file.js, 06/12/2026) */
+.nf-drop { position: relative; display: block; width: 100%; max-width: 560px; border: 1.5px dashed rgba(24, 24, 27, .22); border-radius: 12px; background: #fafafa; transition: border-color .15s, background-color .15s; }
+.nf-drop:hover, .nf-drop.nf-over { border-color: #18181b; background: #f4f4f5; }
+.nf-drop.nf-over { box-shadow: 0 0 0 4px rgba(24, 24, 27, .06); }
+.nf-drop.nf-has { border-style: solid; border-color: rgba(24, 24, 27, .16); background: #fff; }
+.nf-drop:focus-within { border-color: #18181b; }
+.nf-input { position: absolute !important; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1; font-size: 0; }
+.nf-body { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 18px; min-height: 64px; pointer-events: none; color: #3f3f46; font-size: 13.5px; line-height: 1.4; }
+.nf-sm .nf-body { padding: 10px 14px; min-height: 48px; font-size: 13px; }
+.nf-ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: #fff; border: 1px solid rgba(24, 24, 27, .1); color: #18181b; }
+.nf-sm .nf-ic { width: 30px; height: 30px; border-radius: 8px; }
+.nf-ic svg { width: 18px; height: 18px; }
+.nf-txt b { color: #18181b; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.nf-txt small { display: block; margin-top: 2px; font-size: 12px; color: #71717a; }
+.nf-files { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.nf-file { display: flex; align-items: center; gap: 8px; min-width: 0; color: #18181b; font-weight: 500; }
+.nf-file svg { width: 16px; height: 16px; flex: none; color: #71717a; }
+.nf-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-file em { font-style: normal; font-weight: 400; color: #a1a1aa; font-size: 12px; flex: none; }
+.nf-more { font-size: 12px; color: #71717a; }
+.nf-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.nf-change { font-size: 12.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.nf-clear { position: relative; z-index: 2; pointer-events: auto; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; color: #71717a; background: #f4f4f5; cursor: pointer; }
+.nf-clear:hover { background: #e4e4e7; color: #18181b; }
